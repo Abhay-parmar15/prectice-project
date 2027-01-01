@@ -1,0 +1,443 @@
+/* ==========================================================================
+   Dynamic Luxury Motion & Micro-Interactions
+   GPU-accelerated, editorial feel, respects prefers-reduced-motion
+   ========================================================================== */
+
+/* Top Silk Scroll Progress Ribbon */
+.scroll-ribbon {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 90;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--dusty-rose), var(--rose), var(--plum), var(--gold));
+  box-shadow: 0 0 12px rgba(201, 121, 145, 0.55);
+  transition: width 0.08s linear;
+}
+
+/* Primary Button Silk Shimmer Sweep */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -110%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.72s var(--ease-editorial);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  left: 145%;
+}
+
+/* Wax Seal Gentle Pulsing Halo */
+.wax-seal,
+.letter-cover-seal {
+  animation: sealBreath 3.2s ease-in-out infinite;
+}
+
+@keyframes sealBreath {
+  0%, 100% {
+    box-shadow:
+      var(--shadow-wax),
+      0 0 0 0 rgba(236, 167, 187, 0.48);
+  }
+  50% {
+    box-shadow:
+      var(--shadow-wax),
+      0 0 0 14px rgba(236, 167, 187, 0);
+  }
+}
+
+/* Hero Floral Frame Soft Diagonal Sheen */
+.hero-photo-arch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 65%
+  );
+  transform: translateX(-130%);
+  animation: archSheen 7.5s var(--ease-editorial) infinite;
+  pointer-events: none;
+}
+
+@keyframes archSheen {
+  0%, 72% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+
+/* Subtle 3D Tilt Target */
+.tilt-target {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.28s var(--ease-soft);
+}
+
+/* Scroll-Reveal Choreography */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+  transition:
+    opacity 0.72s var(--ease-editorial),
+    transform 0.72s var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-item.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Preserve Polaroid tilt once revealed on tablet/desktop; keep straight on mobile */
+.polaroid-card.reveal-item {
+  transform: translateY(26px) rotate(var(--tilt, 0deg)) scale(0.97);
+}
+
+.polaroid-card.reveal-item.is-revealed {
+  transform: translateY(0) rotate(var(--tilt, 0deg)) scale(1);
+}
+
+.polaroid-card.reveal-item.is-revealed:hover {
+  transform: rotate(0deg) translateY(-7px) scale(1.015);
+}
+
+@media (max-width: 760px) {
+  .polaroid-card.reveal-item {
+    transform: translateY(22px) rotate(0deg) scale(0.985);
+  }
+  .polaroid-card.reveal-item.is-revealed,
+  .polaroid-card.reveal-item.is-revealed:hover {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+/* Timeline Marker Soft Pulse when item enters view */
+.timeline-item.is-revealed .timeline-marker {
+  animation: markerPop 0.65s var(--ease-spring);
+}
+
+@keyframes markerPop {
+  0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.4; }
+  65% { transform: translate(-50%, -50%) scale(1.18); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Delicate Twinkling Sparkles Layer */
+.sparkles-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.sparkle-dot {
+  position: absolute;
+  color: var(--gold);
+  opacity: 0;
+  font-size: var(--sp-size, 12px);
+  animation: sparkleTwinkle var(--sp-dur, 4.5s) ease-in-out var(--sp-delay, 0s) infinite;
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.45) rotate(0deg);
+  }
+  50% {
+    opacity: var(--sp-alpha, 0.72);
+    transform: scale(1.1) rotate(22deg);
+  }
+}
+
+/* Cursor Stardust Particle (Desktop only) */
+.cursor-sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 98;
+  font-size: 11px;
+  color: var(--rose);
+  transform: translate(-50%, -50%);
+  animation: cursorFade 0.85s var(--ease-editorial) forwards;
+}
+
+@keyframes cursorFade {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.75) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% - 26px)) scale(0.25) rotate(65deg);
+  }
+}
+
+/* Heart-Pop Burst when Favoriting a Polaroid */
+.heart-pop {
+  position: fixed;
+  pointer-events: none;
+  z-index: 105;
+  font-size: 16px;
+  color: #D45D79;
+  transform: translate(-50%, -50%);
+  animation: heartFloatUp 0.9s var(--ease-editorial) forwards;
+}
+
+@keyframes heartFloatUp {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  40% {
+    transform: translate(calc(-50% + var(--hx, 0px)), calc(-50% - 28px)) scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--hx, 0px) * 1.4), calc(-50% - 62px)) scale(0.8);
+  }
+}
+
+/* Cake Ambient Candlelight Pulse */
+.cake-showcase.is-glowing {
+  animation: cakeGlow 3.6s ease-in-out infinite;
+}
+
+@keyframes cakeGlow {
+  0%, 100% {
+    box-shadow: 0 24px 70px -12px rgba(236, 167, 187, 0.56), 0 0 60px rgba(255, 220, 170, 0.42);
+  }
+  50% {
+    box-shadow: 0 28px 80px -10px rgba(236, 167, 187, 0.72), 0 0 88px rgba(255, 220, 170, 0.62);
+  }
+}
+
+/* Chapter Card Subtle Lift Accent */
+.chapter-card::after {
+  content: '';
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--dusty-rose), var(--rose), var(--plum));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s var(--ease-editorial);
+}
+
+.chapter-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   Cinematic Future Photo Reveal (Final Birthday Surprise)
+   ========================================================================== */
+.surprise-reveal {
+  max-width: 720px;
+}
+
+.surprise-reveal.is-revealed {
+  max-height: 1400px !important;
+  overflow: visible;
+}
+
+.surprise-reveal .eyebrow {
+  margin-bottom: 10px;
+}
+
+.future-reveal-stage {
+  position: relative;
+  margin: 22px auto 26px;
+  max-width: 600px;
+  padding: 12px;
+}
+
+.future-reveal-glow {
+  position: absolute;
+  inset: -14px;
+  border-radius: 34px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(236, 167, 187, 0.58) 0%,
+    rgba(255, 224, 182, 0.36) 45%,
+    transparent 74%
+  );
+  filter: blur(22px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.surprise-reveal.is-revealed .future-reveal-glow {
+  animation: futureGlowPulse 4s ease-in-out 0.35s infinite;
+}
+
+@keyframes futureGlowPulse {
+  0%, 100% { opacity: 0.65; transform: scale(0.97); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+.future-reveal-frame {
+  position: relative;
+  z-index: 2;
+  padding: 10px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, #FFFDFA 0%, #FBE7EE 55%, #FFF6F0 100%);
+  border: 1.5px solid rgba(214, 174, 136, 0.65);
+  box-shadow:
+    0 24px 60px -18px rgba(92, 50, 66, 0.34),
+    0 0 0 6px rgba(248, 221, 229, 0.42);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px) scale(0.92);
+}
+
+.surprise-reveal.is-revealed .future-reveal-frame {
+  animation: futureFrameEnter 1.1s var(--ease-editorial) 0.25s forwards;
+}
+
+@keyframes futureFrameEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.future-reveal-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  filter: blur(12px) brightness(1.08);
+  transform: scale(1.06);
+}
+
+.surprise-reveal.is-revealed .future-reveal-frame img {
+  animation: futurePhotoBloom 1.55s var(--ease-editorial) 0.45s forwards;
+}
+
+@keyframes futurePhotoBloom {
+  0% {
+    filter: blur(12px) brightness(1.08);
+    transform: scale(1.06);
+  }
+  100% {
+    filter: blur(0) brightness(1);
+    transform: scale(1);
+  }
+}
+
+.future-reveal-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 70%
+  );
+  transform: translateX(-140%);
+}
+
+.surprise-reveal.is-revealed .future-reveal-sheen {
+  animation: futureSheen 5.5s var(--ease-editorial) 1.3s infinite;
+}
+
+@keyframes futureSheen {
+  0%, 60% { transform: translateX(-140%); }
+  100% { transform: translateX(140%); }
+}
+
+.future-heart {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  color: var(--rose-deep);
+  text-shadow: 0 4px 12px rgba(201, 121, 145, 0.45);
+}
+
+.fh-1 { top: -8px; left: 2%; font-size: 1.35rem; }
+.fh-2 { top: 8%; right: -2px; font-size: 1.2rem; color: var(--gold); }
+.fh-3 { bottom: 6%; left: -4px; font-size: 1.15rem; }
+.fh-4 { bottom: -6px; right: 4%; font-size: 1.3rem; color: var(--gold); }
+
+.surprise-reveal.is-revealed .future-heart {
+  animation: futureFloat 3.6s ease-in-out infinite;
+}
+.surprise-reveal.is-revealed .fh-2 { animation-delay: 0.6s; }
+.surprise-reveal.is-revealed .fh-3 { animation-delay: 1.1s; }
+.surprise-reveal.is-revealed .fh-4 { animation-delay: 1.6s; }
+
+@keyframes futureFloat {
+  0%, 100% { opacity: 0.45; transform: translateY(0) scale(0.92); }
+  50% { opacity: 1; transform: translateY(-10px) scale(1.12); }
+}
+
+.future-love-line {
+  font-size: clamp(1.7rem, 4vw, 2.35rem) !important;
+  margin-top: 8px !important;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.surprise-reveal.is-revealed .future-love-line {
+  animation: futureTextRise 0.85s var(--ease-editorial) 0.95s forwards;
+}
+
+@keyframes futureTextRise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 560px) {
+  .future-reveal-stage {
+    padding: 4px;
+    margin: 16px auto 20px;
+  }
+  .future-reveal-frame {
+    padding: 7px;
+    border-radius: 18px;
+  }
+  .future-reveal-frame img {
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item,
+  .polaroid-card.reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .sparkles-layer,
+  .scroll-ribbon,
+  .cursor-sparkle,
+  .heart-pop {
+    display: none !important;
+  }
+}

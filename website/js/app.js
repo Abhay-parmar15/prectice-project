@@ -7,6 +7,14 @@ import { CATEGORIES } from './data.js';
 import { loadState, saveState, resetState, fileToCompressedDataUrl, exportStateJson } from './store.js';
 import { MusicController } from './music.js';
 import { spawnRosePetals, ConfettiBurst } from './petals.js';
+import {
+  initScrollRibbon,
+  initSparkles,
+  observeReveals,
+  initHeroTilt,
+  initCursorSparkles,
+  burstHeartsAt
+} from './motion.js';
 
 const SCREENS = ['envelope', 'home', 'memories', 'story', 'letter', 'surprise'];
 
@@ -31,6 +39,10 @@ const toastEl = document.getElementById('toast');
 
 // AmbientFX
 spawnRosePetals(document.getElementById('petalsLayer'), 20);
+initSparkles(document.getElementById('sparklesLayer'), 20);
+initScrollRibbon();
+initHeroTilt();
+initCursorSparkles();
 const confetti = new ConfettiBurst(document.getElementById('confettiCanvas'));
 
 // Music Controller
@@ -82,9 +94,10 @@ function goTo(route, updateHash = true) {
   });
 
   const isEnvelope = route === 'envelope';
+  const hideMiniPill = isEnvelope || route === 'home';
   header.classList.toggle('is-hidden', isEnvelope);
   footer.classList.toggle('is-hidden', isEnvelope);
-  musicPill.classList.toggle('is-hidden', isEnvelope);
+  musicPill.classList.toggle('is-hidden', hideMiniPill);
 
   document.querySelectorAll('.nav-link[data-route]').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.route === route);
@@ -98,6 +111,7 @@ function goTo(route, updateHash = true) {
   }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  requestAnimationFrame(() => observeReveals());
 }
 
 document.addEventListener('click', (e) => {
@@ -293,12 +307,16 @@ function renderMasonryGallery() {
       const favBtn = e.target.closest('[data-fav]');
       if (favBtn) {
         e.stopPropagation();
+        const rect = favBtn.getBoundingClientRect();
+        const mem = state.memories.find((m) => m.id === favBtn.dataset.fav);
+        if (mem && !mem.loved) burstHeartsAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
         toggleFavorite(favBtn.dataset.fav);
         return;
       }
       openLightbox(card.dataset.id);
     });
   });
+  requestAnimationFrame(() => observeReveals('.polaroid-card'));
 }
 
 function toggleFavorite(id) {
@@ -484,6 +502,7 @@ function renderTimeline() {
   container.querySelectorAll('[data-edit-story]').forEach((btn) => {
     btn.addEventListener('click', () => openStoryModal(btn.dataset.editStory));
   });
+  requestAnimationFrame(() => observeReveals('.timeline-item'));
 }
 
 const storyModal = document.getElementById('storyModal');
@@ -853,6 +872,10 @@ function onAllCandlesOut() {
     confetti.fire(window.innerWidth * 0.25, window.innerHeight * 0.35, 65);
     confetti.fire(window.innerWidth * 0.75, window.innerHeight * 0.35, 65);
   }, 380);
+
+  setTimeout(() => {
+    surpriseReveal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 550);
 }
 
 function blowAllCandles() {
@@ -988,6 +1011,7 @@ function renderAll() {
   renderMasonryGallery();
   renderTimeline();
   renderLetter();
+  requestAnimationFrame(() => observeReveals());
 }
 
 renderAll();

@@ -44,10 +44,10 @@ export const DEFAULT_STATE = {
     heroTag: 'Always Us ♡',
     surpriseHeading: 'One Last Thing...',
     surpriseWish: 'Happy Birthday, My Beautiful Girl! ❤️',
-    surpriseRevealTitle: 'May every dream of yours bloom softly',
+    surpriseRevealTitle: 'See the New Future With You',
     surpriseRevealBody:
-      'Thank you for bringing warmth, laughter, and quiet magic into every ordinary day. Here is to another year of bright smiles, shared moments, and memories we have yet to make.',
-    surpriseRevealSign: 'Forever wishing you happiness ♡'
+      'Every dream feels brighter when I picture it beside you. Thank you for bringing endless warmth, laughter, and love into my world — here is to the beautiful future waiting for us.',
+    surpriseRevealSign: 'I love you so much, my wifey ❤️'
   },
 
   memories: [
