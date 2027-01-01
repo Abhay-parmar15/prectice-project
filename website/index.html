@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NEHA — A Little World of Us ❤️</title>
+  <meta name="description" content="A romantic, interactive digital love scrapbook and birthday surprise experience crafted specially for Neha." />
+
+  <!-- Typography: Playfair Display, Poppins, Dancing Script, Caveat & Gujarati Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@500;600;700&family=Noto+Serif+Gujarati:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/screens.css" />
+  <link rel="stylesheet" href="styles/admin.css" />
+  <link rel="stylesheet" href="styles/responsive.css" />
+</head>
+<body>
+  <!-- Ambient Soft Orbs, Floating Rose Petals & Confetti -->
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+  <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Corner Botanical Line Art -->
+  <svg class="corner-floral corner-floral--tl" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+    <path d="M-10 40C40 40 72 70 84 118C90 142 108 166 138 176" stroke="#C97991" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M22 10C48 48 92 64 148 54" stroke="#8D5268" stroke-width="1" stroke-opacity="0.6" stroke-linecap="round"/>
+    <path d="M52 54C36 66 26 84 30 100C46 94 60 76 52 54Z" fill="#F8DDE5" fill-opacity="0.7" stroke="#C97991" stroke-width="0.9"/>
+    <path d="M84 62C96 42 114 34 128 38C122 56 104 68 84 62Z" fill="#ECA7BB" fill-opacity="0.35" stroke="#C97991" stroke-width="0.9"/>
+    <path d="M82 114C62 118 46 134 42 150C62 152 80 136 82 114Z" fill="#F8DDE5" fill-opacity="0.65" stroke="#C97991" stroke-width="0.9"/>
+    <circle cx="148" cy="54" r="5" fill="#F8DDE5" stroke="#C97991" stroke-width="1"/>
+    <circle cx="138" cy="176" r="4" fill="#ECA7BB" fill-opacity="0.6"/>
+    <circle cx="24" cy="24" r="2.5" fill="#D6AE88"/>
+  </svg>
+  <svg class="corner-floral corner-floral--br" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+    <path d="M-10 40C40 40 72 70 84 118C90 142 108 166 138 176" stroke="#C97991" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M22 10C48 48 92 64 148 54" stroke="#8D5268" stroke-width="1" stroke-opacity="0.6" stroke-linecap="round"/>
+    <path d="M52 54C36 66 26 84 30 100C46 94 60 76 52 54Z" fill="#F8DDE5" fill-opacity="0.7" stroke="#C97991" stroke-width="0.9"/>
+    <path d="M84 62C96 42 114 34 128 38C122 56 104 68 84 62Z" fill="#ECA7BB" fill-opacity="0.35" stroke="#C97991" stroke-width="0.9"/>
+    <circle cx="148" cy="54" r="5" fill="#F8DDE5" stroke="#C97991" stroke-width="1"/>
+  </svg>
+
+  <!-- Site Navigation (hidden on Screen 1 Secret Envelope) -->
+  <header class="site-header is-hidden" id="siteHeader">
+    <div class="nav-shell">
+      <a href="#home" class="nav-brand" data-route="home">
+        <span class="brand-pearl" aria-hidden="true">♡</span>
+        <span id="navBrandText">Neha · A Little World of Us</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="desktopNav">
+          <li><button type="button" class="nav-link" data-route="home">Home</button></li>
+          <li><button type="button" class="nav-link" data-route="memories">Memories</button></li>
+          <li><button type="button" class="nav-link" data-route="story">Our Story</button></li>
+          <li><button type="button" class="nav-link" data-route="letter">Love Letter</button></li>
+          <li><button type="button" class="nav-link" data-route="surprise">Surprise</button></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="openAdminBtn" title="Personalize this website" aria-label="Personalize website">
+          ✦
+        </button>
+        <button type="button" class="icon-btn nav-toggle" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Menu -->
+  <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <button type="button" class="nav-link" data-route="home">Birthday Home</button>
+    <button type="button" class="nav-link" data-route="memories">Our Memories</button>
+    <button type="button" class="nav-link" data-route="story">Our Love Story</button>
+    <button type="button" class="nav-link" data-route="letter">Love Letter</button>
+    <button type="button" class="nav-link" data-route="surprise">Final Surprise</button>
+    <button type="button" class="nav-link" data-route="envelope">Secret Envelope</button>
+  </div>
+
+  <main class="app-main">
+    <!-- ====================================================================
+         SCREEN 1 — SECRET ENVELOPE
+         ==================================================================== -->
+    <section class="screen screen--fullbleed is-active" id="screen-envelope" aria-label="Secret Envelope">
+      <div class="envelope-stage">
+        <span class="envelope-eyebrow">A Private Birthday Gift</span>
+        <h1 class="envelope-heading" id="envelopeHeading">Hey Neha...</h1>
+        <p class="envelope-subtitle" id="envelopeSubtitle">
+          Someone has created something special just for you.
+        </p>
+
+        <div class="envelope-wrap" id="envelopeWrap" role="button" tabindex="0" aria-label="Open the secret birthday envelope">
+          <div class="envelope-glow" aria-hidden="true"></div>
+          <div class="envelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-liner"></div>
+
+            <div class="envelope-letter">
+              <div class="envelope-letter-label" id="envelopeCardName">For Neha</div>
+              <div class="envelope-letter-sub">A Little World of Us</div>
+              <div class="envelope-letter-heart" aria-hidden="true">♥</div>
+            </div>
+
+            <div class="envelope-pocket"></div>
+            <div class="envelope-bottom"></div>
+
+            <div class="envelope-flap">
+              <div class="envelope-flap-face"></div>
+              <div class="envelope-flap-back"></div>
+            </div>
+
+            <button type="button" class="wax-seal" id="waxSealBtn" aria-label="Break wax seal and open">
+              <span aria-hidden="true">♥</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="envelope-hint">Tap the wax seal or button below to open your surprise</p>
+
+        <div class="envelope-cta-wrap">
+          <button type="button" class="btn btn-primary" id="openSurpriseBtn">
+            Open Your Surprise ❤️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SCREEN 2 — BIRTHDAY HERO
+         ==================================================================== -->
+    <section class="screen" id="screen-home" aria-label="Birthday Welcome">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow left" id="heroEyebrow">A Little World of Us</span>
+            <h1 class="hero-title" id="heroTitle">Happy Birthday, <em>Neha!</em></h1>
+            <p class="hero-subtitle" id="heroSubtitle">
+              Today, the world celebrates someone truly special.
+            </p>
+            <p class="hero-note" id="heroNote">
+              Every quiet smile, every memory, made just for you.
+            </p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-route="memories">
+                Let's Explore Our Memories
+              </button>
+              <button type="button" class="btn btn-secondary" data-route="letter">
+                Read Your Letter
+              </button>
+            </div>
+
+            <!-- Inline Luxury Music Player -->
+            <div class="hero-player" aria-label="Background music player">
+              <div class="player-disc" id="heroDisc" aria-hidden="true"></div>
+              <div class="player-meta">
+                <div class="player-label">
+                  <span class="eq-bars" id="heroEq"><i></i><i></i><i></i></span>
+                  <span>Soundtrack</span>
+                </div>
+                <div class="player-track" id="heroTrackName">Vhalam Aavo Ne · Jigardan Gadhavi</div>
+                <div class="player-progress" id="heroProgressWrap" title="Seek track">
+                  <div class="player-progress-bar" id="heroProgressBar"></div>
+                </div>
+              </div>
+              <div class="player-controls">
+                <button type="button" class="icon-btn" id="heroPlayBtn" aria-label="Play or pause music">▶</button>
+                <button type="button" class="icon-btn" id="heroNextBtn" aria-label="Next track" title="Next melody">↻</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-frame-outer">
+              <button type="button" class="hero-swap-btn" id="swapHeroPhotoBtn">Change Photo</button>
+              <input type="file" id="heroPhotoInput" accept="image/*" hidden />
+
+              <!-- Delicate floral SVG bouquet corners -->
+              <svg class="hero-frame-floral hero-frame-floral--top" viewBox="0 0 160 120" fill="none" aria-hidden="true">
+                <path d="M18 96C50 74 88 46 138 30" stroke="#8D5268" stroke-width="1.2" stroke-opacity="0.5"/>
+                <circle cx="84" cy="48" r="22" fill="#F8DDE5" stroke="#C97991" stroke-width="1"/>
+                <circle cx="84" cy="48" r="14" fill="#ECA7BB" fill-opacity="0.6" stroke="#C97991" stroke-width="0.9"/>
+                <circle cx="84" cy="48" r="6" fill="#C97991" fill-opacity="0.75"/>
+                <circle cx="118" cy="36" r="13" fill="#FFF7F4" stroke="#ECA7BB" stroke-width="1"/>
+                <circle cx="118" cy="36" r="6" fill="#ECA7BB" fill-opacity="0.65"/>
+                <path d="M52 68C36 62 28 48 34 36C48 40 58 52 52 68Z" fill="#E8ECE6" stroke="#A4A99A" stroke-width="0.9"/>
+                <path d="M98 70C106 84 122 88 134 80C124 68 110 64 98 70Z" fill="#E8ECE6" stroke="#A4A99A" stroke-width="0.9"/>
+              </svg>
+
+              <svg class="hero-frame-floral hero-frame-floral--bottom" viewBox="0 0 160 120" fill="none" aria-hidden="true">
+                <path d="M18 96C50 74 88 46 138 30" stroke="#8D5268" stroke-width="1.2" stroke-opacity="0.5"/>
+                <circle cx="84" cy="48" r="20" fill="#F8DDE5" stroke="#C97991" stroke-width="1"/>
+                <circle cx="84" cy="48" r="12" fill="#ECA7BB" fill-opacity="0.58" stroke="#C97991" stroke-width="0.9"/>
+                <circle cx="84" cy="48" r="5" fill="#C97991" fill-opacity="0.72"/>
+                <circle cx="52" cy="68" r="10" fill="#FFF7F4" stroke="#D6AE88" stroke-width="1"/>
+                <path d="M98 66C106 80 122 84 134 76C124 64 110 60 98 66Z" fill="#E8ECE6" stroke="#A4A99A" stroke-width="0.9"/>
+              </svg>
+
+              <div class="hero-photo-arch">
+                <img id="heroPhotoImg" src="assets/images/hero-festive.jpg" alt="Portrait celebrating Neha" />
+              </div>
+
+              <div class="hero-floating-tag" id="heroTag">Always Us ♡</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ornament-divider" aria-hidden="true"><span></span>✦<span></span></div>
+
+        <!-- Chapter Quick Navigation Cards -->
+        <div class="chapter-strip">
+          <button type="button" class="chapter-card" data-route="memories">
+            <span class="chapter-num">Chapter I</span>
+            <span class="chapter-name">Our Memories</span>
+            <span class="chapter-desc">A Polaroid scrapbook of our favorite photographs and captions.</span>
+          </button>
+          <button type="button" class="chapter-card" data-route="story">
+            <span class="chapter-num">Chapter II</span>
+            <span class="chapter-name">Our Love Story</span>
+            <span class="chapter-desc">An editorial timeline ready for your dates and chapters.</span>
+          </button>
+          <button type="button" class="chapter-card" data-route="letter">
+            <span class="chapter-num">Chapter III</span>
+            <span class="chapter-name">Love Letter</span>
+            <span class="chapter-desc">A heartfelt keepsake written in English and Gujarati.</span>
+          </button>
+          <button type="button" class="chapter-card" data-route="surprise">
+            <span class="chapter-num">Chapter IV</span>
+            <span class="chapter-name">Final Surprise</span>
+            <span class="chapter-desc">Light the moment, blow out the candles, and make a wish.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SCREEN 3 — OUR MEMORIES (Masonry Polaroid Gallery)
+         ==================================================================== -->
+    <section class="screen" id="screen-memories" aria-label="Our Memories Gallery">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Scrapbook Gallery</span>
+          <h2 class="section-title">Every Picture Has a Story.</h2>
+          <p class="section-subtitle">
+            Tap any Polaroid to open it full screen, favorite it, or edit its caption.
+          </p>
+        </div>
+
+        <div class="memories-toolbar">
+          <div class="filter-pills" id="memoryFilters" role="tablist" aria-label="Memory categories"></div>
+          <button type="button" class="btn btn-primary btn-sm" id="addPhotoBtn">+ Add Photo</button>
+        </div>
+
+        <div class="upload-banner" id="uploadDropzone">
+          <div class="upload-banner-text">
+            <div class="upload-icon" aria-hidden="true">＋</div>
+            <div>
+              <h3>Add a new couple photograph</h3>
+              <p>Drag & drop an image here, or choose a file from your device. It saves right into your scrapbook.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="uploadBrowseBtn">Choose Photo</button>
+          <input type="file" id="galleryUploadInput" accept="image/*" multiple hidden />
+        </div>
+
+        <div class="masonry-grid" id="masonryGrid"></div>
+
+        <div class="ornament-divider" aria-hidden="true"><span></span>♥<span></span></div>
+        <div style="text-align:center;">
+          <button type="button" class="btn btn-primary" data-route="story">Continue to Our Story →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SCREEN 4 — OUR LOVE STORY (Vertical Editorial Timeline)
+         ==================================================================== -->
+    <section class="screen" id="screen-story" aria-label="Our Love Story Timeline">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Our Timeline</span>
+          <h2 class="section-title">Our Little Story.</h2>
+          <p class="section-subtitle">
+            Every date and memory is yours to shape — click Edit on any card to personalize it with your real moments.
+          </p>
+        </div>
+
+        <div class="timeline" id="timelineContainer"></div>
+
+        <div class="timeline-add-wrap">
+          <button type="button" class="btn btn-secondary" id="addStoryBtn">+ Add Memory Chapter</button>
+        </div>
+
+        <div class="ornament-divider" aria-hidden="true"><span></span>✦<span></span></div>
+        <div style="text-align:center;">
+          <button type="button" class="btn btn-primary" data-route="letter">Open Your Love Letter →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SCREEN 5 — LOVE LETTER (Cream Paper + Gujarati & English Support)
+         ==================================================================== -->
+    <section class="screen" id="screen-letter" aria-label="Love Letter">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Handwritten Keepsake</span>
+          <h2 class="section-title">A Letter From My Heart.</h2>
+          <p class="section-subtitle">
+            Read in English, Gujarati (ગુજરાતી), or both together — or personalize every word.
+          </p>
+        </div>
+
+        <div class="letter-stage">
+          <div class="lang-toggle-wrap">
+            <div class="lang-segmented" role="tablist" aria-label="Letter language">
+              <button type="button" class="lang-btn is-active" data-lang="both">Both</button>
+              <button type="button" class="lang-btn" data-lang="en">English</button>
+              <button type="button" class="lang-btn" data-lang="gu">ગુજરાતી</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="editLetterBtn">Personalize Letter</button>
+          </div>
+
+          <!-- Sealed Cover State -->
+          <div class="letter-cover" id="letterCover" role="button" tabindex="0" aria-label="Unfold the love letter">
+            <div class="letter-cover-seal" aria-hidden="true">♥</div>
+            <h3 class="letter-cover-title" id="letterCoverTitle">For My Dearest Neha</h3>
+            <p class="letter-cover-hint">Tap the wax seal to unfold the letter</p>
+          </div>
+
+          <!-- Unfolded Parchment Letter -->
+          <article class="letter-paper" id="letterPaper" aria-live="polite">
+            <div class="letter-paper-stamp" aria-hidden="true">♥</div>
+            <h3 class="letter-salutation" id="letterSalutation">My Dearest Neha,</h3>
+
+            <div class="letter-body-en" id="letterBodyEn"></div>
+            <hr class="letter-divider" id="letterDivider" />
+            <div class="letter-body-gu" id="letterBodyGu"></div>
+
+            <div class="letter-closing">
+              <p class="letter-closing-label" id="letterClosingLabel">With all my love,</p>
+              <p class="letter-signature" id="letterSignature">Always Yours ❤️</p>
+            </div>
+          </article>
+
+          <div class="letter-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="foldLetterBtn" hidden>Seal Letter Again</button>
+            <button type="button" class="btn btn-primary" data-route="surprise">See the Final Surprise →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SCREEN 6 — FINAL BIRTHDAY SURPRISE (Cake, Candles & Confetti)
+         ==================================================================== -->
+    <section class="screen" id="screen-surprise" aria-label="Final Birthday Surprise">
+      <div class="container">
+        <div class="surprise-stage">
+          <span class="surprise-eyebrow">The Final Moment</span>
+          <h2 class="surprise-heading" id="surpriseHeading">One Last Thing...</h2>
+          <p class="surprise-wish" id="surpriseWish">Happy Birthday, My Beautiful Girl! ❤️</p>
+
+          <div class="cake-showcase is-glowing" id="cakeShowcase">
+            <!-- Bespoke Layered Romantic Birthday Cake SVG with Pink Roses & 5 Candles -->
+            <svg class="cake-svg" viewBox="0 0 380 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Romantic tiered birthday cake with glowing candles and pink roses">
+              <defs>
+                <radialGradient id="glowHalo" cx="50%" cy="32%" r="50%">
+                  <stop offset="0%" stop-color="#FFE6BF" stop-opacity="0.72"/>
+                  <stop offset="60%" stop-color="#F8DDE5" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#FFF7F4" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="tierTop" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFDFB"/>
+                  <stop offset="100%" stop-color="#F6DCE4"/>
+                </linearGradient>
+                <linearGradient id="tierBottom" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FCEEF2"/>
+                  <stop offset="100%" stop-color="#EFC5D3"/>
+                </linearGradient>
+                <linearGradient id="dripRose" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#DF95AC"/>
+                  <stop offset="100%" stop-color="#C97991"/>
+                </linearGradient>
+                <linearGradient id="standGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FBF3EC"/>
+                  <stop offset="100%" stop-color="#DFC4AC"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Warm Candlelight Halo -->
+              <ellipse id="candleHalo" cx="190" cy="86" rx="120" ry="74" fill="url(#glowHalo)" />
+
+              <!-- Porcelain Cake Stand -->
+              <ellipse cx="190" cy="268" rx="92" ry="12" fill="rgba(141,82,104,0.14)" />
+              <path d="M168 236H212L224 266C204 271 176 271 156 266L168 236Z" fill="url(#standGrad)" stroke="#D6AE88" stroke-width="1"/>
+              <ellipse cx="190" cy="236" rx="132" ry="16" fill="#FFFCFA" stroke="#D6AE88" stroke-width="1.2"/>
+              <ellipse cx="190" cy="234" rx="118" ry="11" fill="#FDF3EE"/>
+
+              <!-- Bottom Cake Tier -->
+              <rect x="92" y="168" width="196" height="68" rx="14" fill="url(#tierBottom)" stroke="#DFB4C2" stroke-width="1"/>
+              <!-- Pearl piping bottom edge -->
+              <g fill="#FFF7F4" stroke="#E8C2CE" stroke-width="0.6">
+                <circle cx="102" cy="232" r="4.5"/><circle cx="116" cy="234" r="4.5"/><circle cx="130" cy="236" r="4.5"/>
+                <circle cx="144" cy="237" r="4.5"/><circle cx="158" cy="238" r="4.5"/><circle cx="172" cy="238" r="4.5"/>
+                <circle cx="186" cy="238" r="4.5"/><circle cx="200" cy="238" r="4.5"/><circle cx="214" cy="238" r="4.5"/>
+                <circle cx="228" cy="237" r="4.5"/><circle cx="242" cy="236" r="4.5"/><circle cx="256" cy="234" r="4.5"/>
+                <circle cx="270" cy="232" r="4.5"/>
+              </g>
+              <!-- Bottom tier glaze drip -->
+              <path d="M92 178C104 188 106 202 114 202C122 202 122 184 134 184C146 184 148 206 158 206C168 206 170 185 186 185C202 185 204 204 216 204C228 204 230 186 244 186C256 186 258 198 268 198C276 198 282 184 288 178V170C288 166 284 162 278 162H102C96 162 92 166 92 170V178Z" fill="url(#dripRose)"/>
+
+              <!-- Top Cake Tier -->
+              <rect x="122" y="114" width="136" height="58" rx="12" fill="url(#tierTop)" stroke="#E5C0CC" stroke-width="1"/>
+              <path d="M122 124C132 134 136 146 144 146C152 146 154 130 164 130C174 130 176 148 186 148C196 148 198 130 210 130C222 130 226 145 234 145C242 145 246 132 258 124V116C258 112 254 108 248 108H132C126 108 122 112 122 116V124Z" fill="#ECA7BB" fill-opacity="0.82"/>
+              <ellipse cx="190" cy="112" rx="68" ry="10" fill="#FFFDFB" stroke="#E5C0CC" stroke-width="0.9"/>
+
+              <!-- Delicate Pink Roses Around Base -->
+              <g transform="translate(88, 224)">
+                <path d="M-12 6C-18 -2 -16 -10 -8 -10C-6 -2 -8 4 -12 6Z" fill="#C9D0C2"/>
+                <circle r="13" fill="#ECA7BB" stroke="#C97991" stroke-width="0.8"/>
+                <circle r="8" fill="#F8DDE5" stroke="#C97991" stroke-width="0.7"/>
+                <circle r="3.5" fill="#B5627B"/>
+              </g>
+              <g transform="translate(116, 232)">
+                <circle r="10" fill="#F2B8C9" stroke="#C97991" stroke-width="0.8"/>
+                <circle r="5.5" fill="#FFF0F4"/>
+                <circle r="2.5" fill="#C97991"/>
+              </g>
+              <g transform="translate(292, 224)">
+                <path d="M12 6C18 -2 16 -10 8 -10C6 -2 8 4 12 6Z" fill="#C9D0C2"/>
+                <circle r="13" fill="#ECA7BB" stroke="#C97991" stroke-width="0.8"/>
+                <circle r="8" fill="#F8DDE5" stroke="#C97991" stroke-width="0.7"/>
+                <circle r="3.5" fill="#B5627B"/>
+              </g>
+              <g transform="translate(264, 232)">
+                <circle r="10" fill="#F2B8C9" stroke="#C97991" stroke-width="0.8"/>
+                <circle r="5.5" fill="#FFF0F4"/>
+                <circle r="2.5" fill="#C97991"/>
+              </g>
+              <!-- Tiny Pearl Topper Heart -->
+              <path d="M190 198C184 191 174 196 179 205C182 210 190 215 190 215C190 215 198 210 201 205C206 196 196 191 190 198Z" fill="#FFF7F4" fill-opacity="0.9"/>
+
+              <!-- 5 Interactive Candles -->
+              <g id="candlesGroup">
+                <!-- Candle 1 -->
+                <g class="candle" transform="translate(142, 74)">
+                  <rect x="-4" y="0" width="8" height="36" rx="3" fill="#FFF7F4" stroke="#E5C0CC"/>
+                  <path d="M-4 10L4 15M-4 21L4 26" stroke="#ECA7BB" stroke-width="2"/>
+                  <line x1="0" y1="0" x2="0" y2="-5" stroke="#5C3242" stroke-width="1.4"/>
+                  <circle class="candle-smoke" cx="0" cy="-14" r="6" fill="#E8D8DD"/>
+                  <g class="candle-flame-group" data-candle="0" role="button" tabindex="0" aria-label="Blow out candle 1">
+                    <path class="flame-outer" d="M0 -24C6 -16 6 -8 0 -5C-6 -8 -6 -16 0 -24Z" fill="#F5A65B"/>
+                    <path d="M0 -18C3 -13 3 -8 0 -6C-3 -8 -3 -13 0 -18Z" fill="#FFF6C9"/>
+                  </g>
+                </g>
+                <!-- Candle 2 -->
+                <g class="candle" transform="translate(166, 68)">
+                  <rect x="-4" y="0" width="8" height="42" rx="3" fill="#F8DDE5" stroke="#DFB4C2"/>
+                  <path d="M-4 12L4 17M-4 25L4 30" stroke="#C97991" stroke-width="2"/>
+                  <line x1="0" y1="0" x2="0" y2="-5" stroke="#5C3242" stroke-width="1.4"/>
+                  <circle class="candle-smoke" cx="0" cy="-14" r="6" fill="#E8D8DD"/>
+                  <g class="candle-flame-group" data-candle="1" role="button" tabindex="0" aria-label="Blow out candle 2">
+                    <path class="flame-outer" d="M0 -24C6 -16 6 -8 0 -5C-6 -8 -6 -16 0 -24Z" fill="#F5A65B"/>
+                    <path d="M0 -18C3 -13 3 -8 0 -6C-3 -8 -3 -13 0 -18Z" fill="#FFF6C9"/>
+                  </g>
+                </g>
+                <!-- Candle 3 (Center) -->
+                <g class="candle" transform="translate(190, 62)">
+                  <rect x="-4.5" y="0" width="9" height="48" rx="3.5" fill="#FFF7F4" stroke="#D6AE88"/>
+                  <path d="M-4.5 13L4.5 18M-4.5 27L4.5 32" stroke="#D6AE88" stroke-width="2"/>
+                  <line x1="0" y1="0" x2="0" y2="-5" stroke="#5C3242" stroke-width="1.4"/>
+                  <circle class="candle-smoke" cx="0" cy="-14" r="6" fill="#E8D8DD"/>
+                  <g class="candle-flame-group" data-candle="2" role="button" tabindex="0" aria-label="Blow out candle 3">
+                    <path class="flame-outer" d="M0 -25C6.5 -16 6.5 -8 0 -5C-6.5 -8 -6.5 -16 0 -25Z" fill="#F5A65B"/>
+                    <path d="M0 -19C3 -13 3 -8 0 -6C-3 -8 -3 -13 0 -19Z" fill="#FFF6C9"/>
+                  </g>
+                </g>
+                <!-- Candle 4 -->
+                <g class="candle" transform="translate(214, 68)">
+                  <rect x="-4" y="0" width="8" height="42" rx="3" fill="#F8DDE5" stroke="#DFB4C2"/>
+                  <path d="M-4 12L4 17M-4 25L4 30" stroke="#C97991" stroke-width="2"/>
+                  <line x1="0" y1="0" x2="0" y2="-5" stroke="#5C3242" stroke-width="1.4"/>
+                  <circle class="candle-smoke" cx="0" cy="-14" r="6" fill="#E8D8DD"/>
+                  <g class="candle-flame-group" data-candle="3" role="button" tabindex="0" aria-label="Blow out candle 4">
+                    <path class="flame-outer" d="M0 -24C6 -16 6 -8 0 -5C-6 -8 -6 -16 0 -24Z" fill="#F5A65B"/>
+                    <path d="M0 -18C3 -13 3 -8 0 -6C-3 -8 -3 -13 0 -18Z" fill="#FFF6C9"/>
+                  </g>
+                </g>
+                <!-- Candle 5 -->
+                <g class="candle" transform="translate(238, 74)">
+                  <rect x="-4" y="0" width="8" height="36" rx="3" fill="#FFF7F4" stroke="#E5C0CC"/>
+                  <path d="M-4 10L4 15M-4 21L4 26" stroke="#ECA7BB" stroke-width="2"/>
+                  <line x1="0" y1="0" x2="0" y2="-5" stroke="#5C3242" stroke-width="1.4"/>
+                  <circle class="candle-smoke" cx="0" cy="-14" r="6" fill="#E8D8DD"/>
+                  <g class="candle-flame-group" data-candle="4" role="button" tabindex="0" aria-label="Blow out candle 5">
+                    <path class="flame-outer" d="M0 -24C6 -16 6 -8 0 -5C-6 -8 -6 -16 0 -24Z" fill="#F5A65B"/>
+                    <path d="M0 -18C3 -13 3 -8 0 -6C-3 -8 -3 -13 0 -18Z" fill="#FFF6C9"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Delicate sparkles -->
+              <g fill="#D6AE88" opacity="0.85">
+                <path d="M74 96L76 102L82 104L76 106L74 112L72 106L66 104L72 102Z"/>
+                <path d="M306 86L308 92L314 94L308 96L306 102L304 96L298 94L304 92Z"/>
+                <path d="M106 54L107.5 58L111.5 59.5L107.5 61L106 65L104.5 61L100.5 59.5L104.5 58Z"/>
+                <path d="M276 48L277.5 52L281.5 53.5L277.5 55L276 59L274.5 55L270.5 53.5L274.5 52Z"/>
+              </g>
+            </svg>
+          </div>
+
+          <p class="surprise-hint" id="surpriseHint">
+            Close your eyes, make a wish, and tap each flame — or press the button below.
+          </p>
+
+          <div class="hero-actions" style="justify-content:center;">
+            <button type="button" class="btn btn-primary" id="blowCandlesBtn">Make a Wish &amp; Blow Out Candles ✨</button>
+            <button type="button" class="btn btn-secondary" id="relightCandlesBtn" hidden>Light Candles Again</button>
+          </div>
+
+          <div class="surprise-reveal" id="surpriseReveal" aria-live="polite">
+            <h3 id="surpriseRevealTitle">May every dream of yours bloom softly</h3>
+            <p id="surpriseRevealBody"></p>
+            <p class="script-accent" id="surpriseRevealSign">Forever wishing you happiness ♡</p>
+          </div>
+
+          <div class="surprise-actions">
+            <button type="button" class="btn btn-secondary" id="celebrateAgainBtn">Shower Confetti</button>
+            <button type="button" class="btn btn-primary" id="replayStoryBtn">Replay Our Story</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="site-footer is-hidden" id="siteFooter">
+    <p class="footer-title" id="footerTitle">Neha — A Little World of Us ❤️</p>
+    <p style="margin:0;">Crafted with warmth, soft memories, and birthday wishes.</p>
+    <div class="footer-links">
+      <button type="button" class="footer-link" data-route="envelope">Secret Envelope</button>
+      <button type="button" class="footer-link" data-route="home">Home</button>
+      <button type="button" class="footer-link" data-route="memories">Memories</button>
+      <button type="button" class="footer-link" data-route="story">Our Story</button>
+      <button type="button" class="footer-link" data-route="letter">Love Letter</button>
+      <button type="button" class="footer-link" data-route="surprise">Surprise</button>
+      <button type="button" class="footer-link" id="footerAdminBtn">Personalize ✦</button>
+    </div>
+  </footer>
+
+  <!-- Persistent Floating Music Pill -->
+  <div class="music-pill is-hidden" id="musicPill" aria-label="Mini music player">
+    <button type="button" class="music-pill-play" id="pillPlayBtn" aria-label="Play or pause music">▶</button>
+    <div class="music-pill-info">
+      <span class="music-pill-label">Now Playing</span>
+      <span class="music-pill-track" id="pillTrackName">Vhalam Aavo Ne</span>
+    </div>
+    <button type="button" class="music-pill-next" id="pillNextBtn" title="Next track" aria-label="Next track">↻</button>
+  </div>
+
+  <!-- Full-Screen Lightbox Viewer -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Memory viewer">
+    <div class="lightbox-shell">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close viewer">✕</button>
+      <div class="lightbox-media">
+        <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+        <img id="lightboxImg" src="" alt="" />
+        <button type="button" class="lightbox-nav lightbox-nav--next" id="lightboxNext" aria-label="Next photo">›</button>
+      </div>
+      <div class="lightbox-side">
+        <span class="eyebrow left">Memory Details</span>
+        <h3>Edit this Polaroid</h3>
+        <div class="field">
+          <label for="lbCaptionInput">Caption</label>
+          <textarea id="lbCaptionInput" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label for="lbCategorySelect">Category</label>
+          <select id="lbCategorySelect"></select>
+        </div>
+        <div class="field">
+          <label for="lbDateInput">Date / Note</label>
+          <input type="text" id="lbDateInput" placeholder="e.g. Add a date or place" />
+        </div>
+        <div class="lightbox-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="lbSaveBtn">Save Caption</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="lbReplaceBtn">Replace Photo</button>
+          <button type="button" class="btn btn-ghost btn-sm danger-link" id="lbDeleteBtn">Remove</button>
+          <input type="file" id="lbReplaceInput" accept="image/*" hidden />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline Chapter Edit Modal -->
+  <div class="modal-backdrop" id="storyModal" role="dialog" aria-modal="true" aria-label="Edit memory chapter">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-head">
+        <div>
+          <h3 id="storyModalHeading">Edit Memory Chapter</h3>
+          <p class="modal-sub">Choose a calendar date, month, or custom milestone label.</p>
+        </div>
+        <button type="button" class="icon-btn" id="storyModalClose" aria-label="Close">✕</button>
+      </div>
+
+      <div class="story-date-panel">
+        <div class="story-date-head">
+          <span class="story-panel-label">Date Selection</span>
+          <span class="timeline-date story-date-preview" id="storyDatePreview">♡ Add your date</span>
+        </div>
+
+        <div class="date-mode-tabs" id="storyDateModeTabs" role="tablist" aria-label="Date type">
+          <button type="button" class="date-mode-btn is-active" data-date-mode="exact">Exact Date</button>
+          <button type="button" class="date-mode-btn" data-date-mode="month">Month &amp; Year</button>
+          <button type="button" class="date-mode-btn" data-date-mode="custom">Custom Label</button>
+        </div>
+
+        <div class="date-mode-fields">
+          <div class="date-grid" id="storyExactWrap">
+            <div class="field">
+              <label for="storyExactDate">Pick Date</label>
+              <input type="date" id="storyExactDate" />
+            </div>
+            <div class="field">
+              <label for="storyDateFormat">Display Format</label>
+              <select id="storyDateFormat">
+                <option value="long">14 February 2026</option>
+                <option value="short">14 Feb 2026</option>
+                <option value="us">Feb 14, 2026</option>
+                <option value="numeric">14/02/2026</option>
+                <option value="dayMonth">14 Feb</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" id="storyMonthWrap" hidden>
+            <label for="storyMonthDate">Pick Month &amp; Year</label>
+            <input type="month" id="storyMonthDate" />
+          </div>
+
+          <div class="field" id="storyCustomWrap" hidden>
+            <label for="storyDateInput">Custom Label</label>
+            <input type="text" id="storyDateInput" placeholder="e.g. The Chapters Ahead" />
+          </div>
+        </div>
+
+        <div class="story-date-foot">
+          <button type="button" class="btn btn-ghost btn-sm" id="storyClearDateBtn">Clear date</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="storyTitleInput">Chapter Title</label>
+        <input type="text" id="storyTitleInput" placeholder="Give this chapter a title" />
+      </div>
+
+      <div class="field">
+        <label for="storyTextInput">Story Description</label>
+        <textarea id="storyTextInput" rows="4" placeholder="Write the memory behind this moment..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="storyPhotoSelect">Chapter Photo</label>
+        <div class="story-photo-picker">
+          <div class="story-photo-thumb">
+            <img id="storyPhotoPreview" src="assets/images/hero-festive.jpg" alt="Selected chapter preview" />
+          </div>
+          <div class="story-photo-controls">
+            <select id="storyPhotoSelect"></select>
+            <button type="button" class="btn btn-secondary btn-sm" id="storyUploadTriggerBtn">Upload Custom Photo</button>
+            <input type="file" id="storyPhotoUpload" accept="image/*" hidden />
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm danger-link" id="storyDeleteBtn" style="margin-right:auto;">Delete Chapter</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="storyCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="storySaveBtn">Save Chapter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Letter Edit Modal -->
+  <div class="modal-backdrop" id="letterModal" role="dialog" aria-modal="true" aria-label="Personalize love letter">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Personalize Your Letter</h3>
+        <button type="button" class="icon-btn" id="letterModalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="field">
+        <label for="editSalutation">Salutation</label>
+        <input type="text" id="editSalutation" />
+      </div>
+      <div class="field">
+        <label for="editBodyEn">English Letter</label>
+        <textarea id="editBodyEn" rows="6"></textarea>
+      </div>
+      <div class="field">
+        <label for="editBodyGu">Gujarati Letter (ગુજરાતી)</label>
+        <textarea id="editBodyGu" rows="6" style="font-family: var(--font-gu);"></textarea>
+      </div>
+      <div class="field">
+        <label for="editClosingLabel">Closing Line</label>
+        <input type="text" id="editClosingLabel" />
+      </div>
+      <div class="field">
+        <label for="editSignature">Signature</label>
+        <input type="text" id="editSignature" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="letterCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" id="letterSaveBtn">Save Letter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personalization / Admin Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="adminBackdrop"></div>
+  <aside class="admin-drawer" id="adminDrawer" aria-label="Personalization settings">
+    <div class="drawer-head">
+      <div>
+        <h2>Personalize Mode</h2>
+        <p>Changes save automatically in this browser.</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeAdminBtn" aria-label="Close personalize drawer">✕</button>
+    </div>
+
+    <div class="drawer-section">
+      <h4>Hero &amp; Welcome</h4>
+      <div class="field">
+        <label for="adminName">Recipient Name</label>
+        <input type="text" id="adminName" />
+      </div>
+      <div class="field">
+        <label for="adminEnvelopeHeading">Envelope Heading</label>
+        <input type="text" id="adminEnvelopeHeading" />
+      </div>
+      <div class="field">
+        <label for="adminHeroSubtitle">Hero Subtitle</label>
+        <input type="text" id="adminHeroSubtitle" />
+      </div>
+      <div class="field">
+        <label for="adminHeroNote">Hero Script Line</label>
+        <input type="text" id="adminHeroNote" />
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="adminHeroPhotoBtn">Upload New Hero Photo</button>
+    </div>
+
+    <div class="drawer-section">
+      <h4>Final Surprise Message</h4>
+      <div class="field">
+        <label for="adminSurpriseWish">Birthday Wish</label>
+        <input type="text" id="adminSurpriseWish" />
+      </div>
+      <div class="field">
+        <label for="adminRevealBody">Secret Reveal Message</label>
+        <textarea id="adminRevealBody" rows="4"></textarea>
+      </div>
+      <div class="field">
+        <label for="adminRevealSign">Reveal Closing Line</label>
+        <input type="text" id="adminRevealSign" />
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h4>Backup &amp; Restore</h4>
+      <div class="drawer-btn-row">
+        <button type="button" class="btn btn-primary btn-sm" id="adminSaveBtn">Save Changes</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="exportBackupBtn">Export JSON</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="importBackupBtn">Import JSON</button>
+        <input type="file" id="importBackupInput" accept="application/json" hidden />
+      </div>
+      <div style="margin-top:12px;">
+        <button type="button" class="btn btn-ghost btn-sm danger-link" id="resetDefaultsBtn">Reset All to Defaults</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
