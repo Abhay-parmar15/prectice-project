@@ -16,11 +16,14 @@
   <link rel="stylesheet" href="styles/screens.css" />
   <link rel="stylesheet" href="styles/admin.css" />
   <link rel="stylesheet" href="styles/responsive.css" />
+  <link rel="stylesheet" href="styles/animations.css" />
 </head>
 <body>
-  <!-- Ambient Soft Orbs, Floating Rose Petals & Confetti -->
+  <!-- Ambient Soft Orbs, Scroll Ribbon, Twinkling Sparkles, Rose Petals & Confetti -->
+  <div class="scroll-ribbon" id="scrollRibbon" aria-hidden="true"></div>
   <div class="ambient-orb orb-1" aria-hidden="true"></div>
   <div class="ambient-orb orb-2" aria-hidden="true"></div>
+  <div class="sparkles-layer" id="sparklesLayer" aria-hidden="true"></div>
   <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
   <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
 
@@ -525,9 +528,23 @@
           </div>
 
           <div class="surprise-reveal" id="surpriseReveal" aria-live="polite">
-            <h3 id="surpriseRevealTitle">May every dream of yours bloom softly</h3>
+            <span class="eyebrow">A Glimpse of Tomorrow</span>
+            <h3 id="surpriseRevealTitle">See the New Future With You</h3>
+
+            <div class="future-reveal-stage">
+              <div class="future-reveal-glow" aria-hidden="true"></div>
+              <div class="future-reveal-frame">
+                <img id="futureRevealImg" src="assets/images/future-together.jpg" alt="A dreamy glimpse of our future together" />
+                <span class="future-reveal-sheen" aria-hidden="true"></span>
+              </div>
+              <span class="future-heart fh-1" aria-hidden="true">♥</span>
+              <span class="future-heart fh-2" aria-hidden="true">✦</span>
+              <span class="future-heart fh-3" aria-hidden="true">♥</span>
+              <span class="future-heart fh-4" aria-hidden="true">✧</span>
+            </div>
+
             <p id="surpriseRevealBody"></p>
-            <p class="script-accent" id="surpriseRevealSign">Forever wishing you happiness ♡</p>
+            <p class="script-accent future-love-line" id="surpriseRevealSign">I love you so much, my wifey ❤️</p>
           </div>
 
           <div class="surprise-actions">
